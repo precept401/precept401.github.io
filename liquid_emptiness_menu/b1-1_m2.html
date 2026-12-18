@@ -49,8 +49,6 @@
             padding: 20px;
 
         }
-
-        /* ЛЕВАЯ ЧАСТЬ — БАНКНОТА */
         .banknote-area {
             flex: 1;
             max-width: 650px;
@@ -72,9 +70,6 @@
                overflow-x: hidden;
       }
 
-
-
-        /* ... ОСТАЛЬНОЙ CSS (МЕНЮ, ЗВУК, ЛАЙТБОКС) БЕЗ ИЗМЕНЕНИЙ ... */
         .dot-nav { 
 position: fixed; 
 top: 20px; 
@@ -150,11 +145,11 @@ transition: all 0.2s ease; }
         <div class="dot-menu">
             <div class="dot-button">•••</div>
             <div class="menu-items">
-                <a href="/precept401/v_2/index_m.html">[NODE]</a>
-                <a href="/precept401/v_2/precept/index_m.html">[PRECEPT]</a>
-                <a href="/precept401/v_2/liquid_emptiness_menu/index_m.html">[LIQUID EMPTINESS]</a>
-                <a href="/precept401/v_2/depository_menu/index_m.html">[DEPOSITORY]</a>
-                <a href="/precept401/v_2/hub/index_m.html">[HUB]</a>
+                <a href="https://precept401.ru/index.html">[NODE]</a>
+                <a href="https://precept401.ru/precept/index.html">[PRECEPT]</a>
+                <a href="https://precept401.ru/liquid_emptiness_menu/index.html">[LIQUID EMPTINESS]</a>
+                <a href="https://precept401.ru/depository_menu/index.html">[DEPOSITORY]</a>
+                <a href="https://precept401.ru/hub/index.html">[HUB]</a>
             </div>
         </div>
     </div>
@@ -168,7 +163,7 @@ transition: all 0.2s ease; }
     </a>
 
     <div class="container">
-        <!-- ТВОЙ ИСХОДНЫЙ БЛОК -->
+
         <div class="banknote-area">
             <img id="banknote-img" class="banknote-img" src="png_gallery_banknotes/b1-1f0m.png" alt="Банкнота 1">
             
@@ -178,7 +173,6 @@ transition: all 0.2s ease; }
 
 
     <script>
-        // --- ПЕРЕКЛЮЧЕНИЕ КАРТИНКИ СКРОЛЛОМ (БЕЗ ОБЕРТОК) ---
         const img = document.getElementById('banknote-img');
         const images = [
             'png_gallery_banknotes/b1-1f0m.png',
@@ -188,30 +182,28 @@ transition: all 0.2s ease; }
 
         ];
         let currentIndex = 0;
-        let isScrolling = false; // Защита от слишком быстрого скролла
+        let isScrolling = false;
 
         window.addEventListener('wheel', (e) => {
-            // Если курсор над банкнотой и это не скролл всей страницы
+
             if (e.target.closest('.banknote-area')) {
                 if (isScrolling) return;
 
                 if (e.deltaY > 0) {
-                    // Скролл вниз -> следующая картинка
+
                     currentIndex = (currentIndex + 1) % images.length;
                 } else if (e.deltaY < 0) {
-                    // Скролл вверх -> предыдущая картинка
+
                     currentIndex = (currentIndex - 1 + images.length) % images.length;
                 }
                 
                 img.src = images[currentIndex];
-                
-                // Блокируем скролл на 300мс, чтобы не проматывало по 10 картинок за раз
+
                 isScrolling = true;
                 setTimeout(() => { isScrolling = false; }, 300);
             }
         });
 
-        // Для мобильных устройств (свайп)
         let touchStartY = 0;
         window.addEventListener('touchstart', (e) => {
             if (e.target.closest('.banknote-area')) {
@@ -224,12 +216,12 @@ transition: all 0.2s ease; }
                 const touchEndY = e.changedTouches[0].clientY;
                 const diff = touchStartY - touchEndY;
 
-                if (Math.abs(diff) > 50) { // Проверка на свайп
+                if (Math.abs(diff) > 50) {
                     if (diff > 0) {
-                        // Свайп вверх -> следующая
+
                         currentIndex = (currentIndex + 1) % images.length;
                     } else {
-                        // Свайп вниз -> предыдущая
+
                         currentIndex = (currentIndex - 1 + images.length) % images.length;
                     }
                     img.src = images[currentIndex];
@@ -237,11 +229,10 @@ transition: all 0.2s ease; }
             }
         });
 
-        // --- ЗВУК ---
         const soundBtn = document.getElementById('soundControl');
         const soundIcon = document.getElementById('soundIcon');
         let isSoundOn = localStorage.getItem('isSoundOn') !== 'false';
-        const audio = new Audio('/precept401/sounds/atmo.mp3');
+        const audio = new Audio('https://precept401.ru/sounds/atmo.mp3');
         audio.loop = true;
         audio.volume = 0.1;
 
