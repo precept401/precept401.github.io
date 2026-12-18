@@ -167,11 +167,11 @@
         <div class="dot-menu">
             <div class="dot-button">•••</div>
             <div class="menu-items">
-                <a href="/precept401/v_2/index_m.html">[NODE]</a>
-                <a href="/precept401/v_2/precept/index_m.html">[PRECEPT]</a>
-                <a href="/precept401/v_2/liquid_emptiness_menu/index_m.html">[LIQUID EMPTINESS]</a>
-                <a href="/precept401/v_2/depository_menu/index_m.html">[DEPOSITORY]</a>
-                <a href="/precept401/v_2/hub/index_m.html">[HUB]</a>
+                <a href="index_m.html">[NODE]</a>
+                <a href="precept/index_m.html">[PRECEPT]</a>
+                <a href="liquid_emptiness_menu/index_m.html">[LIQUID EMPTINESS]</a>
+                <a href="depository_menu/index_m.html">[DEPOSITORY]</a>
+                <a href="hub/index_m.html">[HUB]</a>
             </div>
         </div>
     </div>
@@ -204,16 +204,16 @@
         const soundBtn = document.getElementById('soundControl');
         const soundIcon = document.getElementById('soundIcon'); // Наша картинка
         let isSoundOn = localStorage.getItem('isSoundOn') !== 'false';
-        const audio = new Audio('/precept401/sounds/atmo.mp3');
+        const audio = new Audio('sounds/atmo.mp3');
         audio.loop = true;
         audio.volume = 0.1;
 
         function updateSoundButton() {
             if (isSoundOn) {
-                soundIcon.src = 'icons/soundon.png'; // Меняем картинку на "вкл"
+                soundIcon.src = 'icons/soundon.png'; 
                 audio.play().catch(e => console.log('Автовоспроизведение заблокировано:', e));
             } else {
-                soundIcon.src = 'icons/soundoff.png'; // Меняем картинку на "выкл"
+                soundIcon.src = 'icons/soundoff.png';
                 audio.pause();
             }
         }
