@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANKNOTE OF LIQUID EMPTINESS 210226901</title>
+<link rel="icon" type="image/png" href="icons/fav_icon401.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #061113; 
+            background-image: url('png_gallery_banknotes/rock.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #00ff7f;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(6, 17, 19, 0.85); 
+            z-index: -1; 
+        }
+
+        .icon-img {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            padding: 20px;
+
+        }
+
+        /* ЛЕВАЯ ЧАСТЬ — БАНКНОТА */
+        .banknote-area {
+            flex: 1;
+            max-width: 650px;
+            text-align: center;
+           position: relative;
+            cursor: ns-resize;
+        }
+
+        .banknote-img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(90, 185, 155, 0.2);
+            border: 2px solid #00ff7f;
+
+        }
+
+      body {
+               overflow-x: hidden;
+      }
+
+
+
+        /* ... ОСТАЛЬНОЙ CSS (МЕНЮ, ЗВУК, ЛАЙТБОКС) БЕЗ ИЗМЕНЕНИЙ ... */
+        .dot-nav { 
+position: fixed; 
+top: 20px; 
+left: 20px; 
+z-index: 100; }
+
+        .dot-button { 
+width: 30px; 
+height: 30px; 
+background-color: #0d0d0d; 
+border: 2px solid #00ff7f; 
+border-radius: 50%; 
+display: flex; 
+align-items: center; 
+justify-content: center; 
+font-size: 14px; 
+font-weight: bold; 
+color: #00ff7f; 
+cursor: pointer; 
+transition: all 0.2s ease; }
+        .dot-button:hover { background-color: #00ff7f; color: #0d0d0d; }
+        .dot-menu { position: relative; display: inline-block; }
+        .menu-items { 
+position: absolute; 
+top: 100%; 
+left: 0; 
+background-color: #0d0d0d; 
+border: 1px solid #00ff7f; 
+border-radius: 10px; 
+padding: 8px 20px; 
+white-space: nowrap; 
+backdrop-filter: blur(5px); 
+visibility: hidden; opacity: 0; transition: visibility 0s linear 0.5s, opacity 0.3s linear; }
+
+        .dot-menu:hover .menu-items { visibility: visible; opacity: 1; transition: visibility 0s linear 0s, opacity 0.3s linear; }
+
+        .menu-items a { 
+color: #00ff7f; 
+text-decoration: none; 
+font-size: 14px; 
+font-weight: bold; 
+text-transform: uppercase; 
+padding: 6px 12px; 
+display: block; 
+transition: all 0.2s ease; 
+border-radius: 20px; }
+
+        .menu-items a:hover { background-color: #00ff7f; color: #0d0d0d; }
+        .sound-btn {
+position: fixed; 
+top: 20px; 
+right: 20px; 
+width: 30px; 
+height: 30px; 
+background-color: #0d0d0d; 
+border: 2px solid #00ff7f; 
+border-radius: 50%; 
+display: flex; 
+align-items: center; 
+justify-content: center;
+            font-size: 24px; 
+cursor: pointer; 
+z-index: 1000; 
+transition: all 0.2s ease; }
+
+        .sound-btn:hover { background-color: #00ff7f; }
+
+    </style>
+</head>
+<body>
+
+    <div class="dot-nav">
+        <div class="dot-menu">
+            <div class="dot-button">•••</div>
+            <div class="menu-items">
+                <a href="/precept401/v_2/index_m.html">[NODE]</a>
+                <a href="/precept401/v_2/precept/index_m.html">[PRECEPT]</a>
+                <a href="/precept401/v_2/liquid_emptiness_menu/index_m.html">[LIQUID EMPTINESS]</a>
+                <a href="/precept401/v_2/depository_menu/index_m.html">[DEPOSITORY]</a>
+                <a href="/precept401/v_2/hub/index_m.html">[HUB]</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="soundControl" class="sound-btn">
+        <img src="icons/soundon.png" id="soundIcon" class="icon-img" alt="Звук">
+    </div>
+    
+    <a href="b9-1.html" class="sound-btn" style="top: 60px;">
+        <img src="icons/dekstop.png" class="icon-img" alt="Мобильная версия">
+    </a>
+
+    <div class="container">
+        <!-- ТВОЙ ИСХОДНЫЙ БЛОК -->
+        <div class="banknote-area">
+            <img id="banknote-img" class="banknote-img" src="png_gallery_banknotes/b9-1fm.png" alt="Банкнота 1">
+            
+
+        </div>
+    </div>
+
+
+    <script>
+        // --- ПЕРЕКЛЮЧЕНИЕ КАРТИНКИ СКРОЛЛОМ (БЕЗ ОБЕРТОК) ---
+        const img = document.getElementById('banknote-img');
+        const images = [
+            'png_gallery_banknotes/b9-1fm.png',
+            'png_gallery_banknotes/b9-1bm.png',
+            'png_gallery_banknotes/b9-1info_v2.png',
+            'png_gallery_banknotes/b9-1.webp'
+
+        ];
+        let currentIndex = 0;
+        let isScrolling = false; // Защита от слишком быстрого скролла
+
+        window.addEventListener('wheel', (e) => {
+            // Если курсор над банкнотой и это не скролл всей страницы
+            if (e.target.closest('.banknote-area')) {
+                if (isScrolling) return;
+
+                if (e.deltaY > 0) {
+                    // Скролл вниз -> следующая картинка
+                    currentIndex = (currentIndex + 1) % images.length;
+                } else if (e.deltaY < 0) {
+                    // Скролл вверх -> предыдущая картинка
+                    currentIndex = (currentIndex - 1 + images.length) % images.length;
+                }
+                
+                img.src = images[currentIndex];
+                
+                // Блокируем скролл на 300мс, чтобы не проматывало по 10 картинок за раз
+                isScrolling = true;
+                setTimeout(() => { isScrolling = false; }, 300);
+            }
+        });
+
+        // Для мобильных устройств (свайп)
+        let touchStartY = 0;
+        window.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.banknote-area')) {
+                touchStartY = e.touches[0].clientY;
+            }
+        });
+
+        window.addEventListener('touchend', (e) => {
+            if (e.target.closest('.banknote-area')) {
+                const touchEndY = e.changedTouches[0].clientY;
+                const diff = touchStartY - touchEndY;
+
+                if (Math.abs(diff) > 50) { // Проверка на свайп
+                    if (diff > 0) {
+                        // Свайп вверх -> следующая
+                        currentIndex = (currentIndex + 1) % images.length;
+                    } else {
+                        // Свайп вниз -> предыдущая
+                        currentIndex = (currentIndex - 1 + images.length) % images.length;
+                    }
+                    img.src = images[currentIndex];
+                }
+            }
+        });
+
+        // --- ЗВУК ---
+        const soundBtn = document.getElementById('soundControl');
+        const soundIcon = document.getElementById('soundIcon');
+        let isSoundOn = localStorage.getItem('isSoundOn') !== 'false';
+        const audio = new Audio('/precept401/sounds/atmo.mp3');
+        audio.loop = true;
+        audio.volume = 0.1;
+
+        function updateSoundButton() {
+            if (isSoundOn) {
+                soundIcon.src = 'icons/soundon.png';
+                audio.play().catch(e => console.log('Автовоспроизведение заблокировано:', e));
+            } else {
+                soundIcon.src = 'icons/soundoff.png';
+                audio.pause();
+            }
+        }
+        updateSoundButton();
+
+        soundBtn.addEventListener('click', () => {
+            isSoundOn = !isSoundOn;
+            localStorage.setItem('isSoundOn', isSoundOn);
+            updateSoundButton();
+        });
+    </script>
+
+</body>
+</html>

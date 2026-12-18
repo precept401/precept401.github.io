@@ -2,8 +2,9 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
-<meta name="vieport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ARCHO KEY</title>
+<link rel="icon" type="image/png" href="icons/fav_icon401.png">
     <style>
         * {
             margin: 0;
@@ -12,10 +13,30 @@
         }
 
         body {
-            background: linear-gradient(to right, #4c768c, #061113);
-            color: #5ab99b;
+            background-color: #061113; 
+            background-image: url('png_artifacts_v_2/rock.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #00ff7f;
             font-family: 'Courier New', monospace;
             min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(6, 17, 19, 0.85);
+            z-index: -1; 
+        }
+
+        .icon-img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            pointer-events: none;
         }
 
         .container {
@@ -27,25 +48,66 @@
             padding: 60px;
         }
 
-        /* ЛЕВАЯ ЧАСТЬ — БАНКНОТА */
+        /* ЛЕВАЯ ЧАСТЬ — АРТЕФАКТ */
         .banknote-area {
             flex: 1;
             max-width: 360px;
             text-align: center;
-            cursor: pointer;
+            cursor: ns-resize;
+            position: relative; /* ВАЖНО: для позиционирования кнопок внутри картинки */
         }
 
         .banknote-img {
             width: 100%;
             height: auto;
             border-radius: 20px;
-            box-shadow: 0 0 20px rgba(90, 185, 155, 0.2);
+            display: block;
         }
 
-        /* ПРАВАЯ ЧАСТЬ — ОПИСАНИЕ + КНОПКА */
+        /* --- НОВЫЕ КНОПКИ НА АРТЕФАКТЕ --- */
+        .artifact-btn {
+            position: absolute;
+            width: 46px; /* Размер кнопки */
+            height: 46px;
+            background-color: rgba(0, 255, 127, 0.1); /* Почти прозрачный фон */
+            border: 1px solid rgba(0, 255, 127, 0.4); /* Еле заметная рамка */
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            
+            /* СКРЫТЫ ПО УМОЛЧАНИЮ */
+            opacity: 0;
+            pointer-events: none; 
+        }
+
+        /* Класс, который включает кнопки (добавляется через JS) */
+        .artifact-btn.active {
+            opacity: 1;
+            pointer-events: auto; /* Разрешает клик */
+        }
+
+        .artifact-btn:hover {
+            background-color: rgba(0, 255, 127, 0.4);
+            border: 2px solid #00ff7f;
+            transform: scale(1.1);
+        }
+
+        /* НАСТРОЙКА РАСПОЛОЖЕНИЯ КНОПОК (МЕНЯЙ ТУТ) */
+        .btn-ivory {
+            top: 19.7%;  /* Положение по вертикали */
+            left: 83%; /* Положение по горизонтали */
+        }
+
+        .btn-aquamarine {
+            top: 33.3%;
+            left: 83%;
+        }
+
+        /* ПРАВАЯ ЧАСТЬ — ОПИСАНИЕ */
         .description-area {
             flex: 1;
-            max-width: 400px;
+            max-width: 420px;
             text-align: center;
         }
 
@@ -55,198 +117,97 @@
             margin-bottom: 30px;
         }
 
-        .getgems-btn {
-            display: inline-block;
-            background-color: #0d1b1e;
-            color: #5ab99b;
-            border: 1px solid #5ab99b;
-            border-radius: 30px;
-            padding: 12px 24px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 16px;
-            transition: all 0.2s ease;
-        }
+        /* МЕНЮ */
+        .dot-nav { position: fixed; top: 20px; left: 20px; z-index: 100; cursor: pointer; }
+        .dot-button { width: 50px; height: 50px; background-color: #0d0d0d; border: 2px solid #00ff7f; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: #00ff7f; cursor: pointer; transition: all 0.2s ease; }
+        .dot-button:hover { background-color: #00ff7f; color: #0d0d0d; }
+        .dot-menu { position: relative; display: inline-block; }
+        .menu-items { position: absolute; top: 0; left: 60px; background-color: #0d0d0d; border: 1px solid #00ff7f; border-radius: 30px; padding: 8px 20px; white-space: nowrap; backdrop-filter: blur(5px); visibility: hidden; opacity: 0; transition: visibility 0s linear 0.5s, opacity 0.3s linear; }
+        .dot-menu:hover .menu-items { visibility: visible; opacity: 1; transition: visibility 0s linear 0s, opacity 0.3s linear; }
+        .menu-items a { color: #00ff7f; text-decoration: none; font-size: 14px; font-weight: bold; text-transform: uppercase; padding: 6px 12px; display: inline-block; transition: all 0.2s ease; border-radius: 20px; }
+        .menu-items a:hover { background-color: #00ff7f; color: #0d0d0d; }
 
-        .getgems-btn:hover {
-            background-color: #5ab99b;
-            color: #061113;
-        }
+        /* ЗВУК */
+        .sound-btn { position: fixed; top: 20px; right: 20px; width: 50px; height: 50px; background-color: #0d0d0d; border: 2px solid #00ff7f; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; z-index: 1000; transition: all 0.2s ease; }
+        .sound-btn:hover { background-color: #0d0d0d; color: #00ff7f; }
 
-        /* МЕНЮ (КРУЖОК С ТОЧКАМИ) */
-        .dot-nav {
+        body { overflow-x: hidden; }
+
+        /* --- СТИЛИ ДЛЯ МОДАЛЬНОГО ОКНА --- */
+        .modal {
+            display: none; 
             position: fixed;
-            top: 20px;
-            left: 20px;
-            z-index: 100;
-        }
-
-        .dot-button {
-            width: 50px;
-            height: 50px;
-            background-color: #0d1b1e;
-            border: 2px solid #5ab99b;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            font-weight: bold;
-            color: #5ab99b;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .dot-button:hover {
-            background-color: #5ab99b;
-            color: #061113;
-        }
-
-        .dot-menu {
-            position: relative;
-            display: inline-block;
-        }
-
-        .menu-items {
-            position: absolute;
+            z-index: 9999;
+            left: 0;
             top: 0;
-            left: 60px;
-            background-color: rgba(13, 27, 30, 0.95);
-            border: 1px solid #5ab99b;
-            border-radius: 30px;
-            padding: 8px 20px;
-            white-space: nowrap;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
             backdrop-filter: blur(5px);
-            visibility: hidden;
-            opacity: 0;
-            transition: visibility 0s linear 0.5s, opacity 0.3s linear;
-        }
-
-        .dot-menu:hover .menu-items {
-            visibility: visible;
-            opacity: 1;
-            transition: visibility 0s linear 0s, opacity 0.3s linear;
-        }
-
-        .menu-items a {
-            color: #5ab99b;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            text-transform: uppercase;
-            padding: 6px 12px;
-            display: inline-block;
-            transition: all 0.2s ease;
-            border-radius: 20px;
-        }
-
-        .menu-items a:hover {
-            background-color: #5ab99b;
-            color: #000000;
-        }
-
-        /* АДАПТАЦИЯ ПОД ТЕЛЕФОН */
-        @media (max-width: 600px) {
-        .lab-menu {
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-    }
-    
-    .lab-button {
-        padding: 12px 24px;
-        font-size: 18px;
-    }
-    
-    .dropdown-content {
-        position: static;
-        margin-top: 5px;
-    }
-    
-    .title h1 {
-        font-size: 32px;
-    }
-    
-    .lab-dot-button {
-        width: 40px;
-        height: 40px;
-        font-size: 20px;
-    }
-}
-        /* КНОПКА ЗВУКА (ВЕРХНИЙ ПРАВЫЙ УГОЛ) */
-        .sound-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            background-color: #0d1b1e;
-            border: 2px solid #5ab99b;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            display: flex;
+            width: 95%;
+            max-width: 1400px;
+            height: 85vh;
+            background-color: #0d0d0d;
+            border: 2px solid #00ff7f;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 255, 127, 0.2);
+        }
+
+        /* Сектор 1: Фото */
+        .modal-left {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Сектор 2: Текст */
+        .modal-right {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #00ff7f;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .modal-right h2 {
+            color: #00ff7f;
+            margin-bottom: 20px;
             font-size: 24px;
+            text-transform: uppercase;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #00ff7f;
+            font-size: 35px;
+            font-weight: bold;
             cursor: pointer;
-            z-index: 1000;
-            transition: all 0.2s ease;
+            transition: 0.3s;
+            z-index: 10;
         }
 
-        .sound-btn:hover {
-            background-color: #5ab99b;
-            color: #061113;
+        .close-modal:hover {
+            color: #ffffff;
+            transform: scale(1.2);
         }
-
-        max-width: 768px {
-            .container {
-                flex-direction: column;
-                padding: 20px;
-            }
-            .banknote-area, .description-area {
-                max-width: 100%;
-            }
-        }
-
-        @keyframes noise {
-               0% { transform: translate(0, 0); opacity: 0.3; }
-              10% { transform: translate(-1%, -1%); opacity: 0.4; }
-              20% { transform: translate(1%, 1%); opacity: 0.3; }
-              30% { transform: translate(-1%, 1%); opacity: 0.5; }
-              40% { transform: translate(1%, -1%); opacity: 0.3; }
-              50% { transform: translate(0, 0); opacity: 0.4; }
-              60% { transform: translate(-1%, -1%); opacity: 0.3; }
-              70% { transform: translate(1%, 1%); opacity: 0.5; }
-              80% { transform: translate(-1%, 1%); opacity: 0.3; }
-              90% { transform: translate(1%, -1%); opacity: 0.4; }
-             100% { transform: translate(0, 0); opacity: 0.3; }
-        }
-
-        body::after {
-                content: "";
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                pointer-events: none;
-                z-index: 9998;
-                background: repeating-linear-gradient(0deg, rgba(0,255,0,0.05) 0px, rgba(0,255,0,0.05) 2px, transparent 4px, transparent 10px);
-                animation: noise 1.8s infinite;
-       }
-
-       @keyframes glitch {
-                0% { transform: translate(0); }
-               95% { transform: translate(0); }
-               96% { transform: translate(-2px, 2px); }
-               97% { transform: translate(2px, -2px); }
-               98% { transform: translate(0, 0); }
-               99% { transform: translate(0, 0); }
-              100% { transform: translate(0); }
-      }
-
-      body {
-               overflow-x: hidden;
-      }
 
     </style>
 </head>
@@ -256,81 +217,176 @@
         <div class="dot-menu">
             <div class="dot-button">•••</div>
             <div class="menu-items">
-                <a href="https://precept401.github.io">[HOME]</a>
-                <a href="https://precept401.github.io/lab_menu/">[LAB]</a>
-                <a href="https://precept401.github.io/depository_menu/">[DEPOSITORY]</a>
-                <a href="https://precept401.github.io/liquid_emptiness_menu/">[LIQUID EMPTINESS]</a>
-                <a href="https://precept401.github.io/hub/">[HUB]</a>
+                <a href="/precept401/v_2/">[NODE]</a>
+                <a href="/precept401/v_2/precept/">[PRECEPT]</a>
+                <a href="/precept401/v_2/liquid_emptiness_menu/">[LIQUID EMPTINESS]</a>
+                <a href="/precept401/v_2/depository_menu/">[DEPOSITORY]</a>
+                <a href="/precept401/v_2/hub/">[HUB]</a>
             </div>
         </div>
     </div>
 
-    <!-- КНОПКА ЗВУКА (СПРАВА) -->
-    <div id="soundControl" class="sound-btn">🔊</div>
-    <a href="archo_key_m.html" class="sound-btn" style="top: 80px;">📱</a>
-
+    <div id="soundControl" class="sound-btn">
+        <img src="icons/soundon.png" id="soundIcon" class="icon-img" alt="Звук">
+    </div>
+    <a href="archo_key_m.html" class="sound-btn" style="top: 80px;">
+        <img src="icons/mobail.png" class="icon-img" alt="Мобильная версия">
+    </a>
 
     <div class="container">
-        <!-- ЛЕВАЯ ЧАСТЬ: БАНКНОТА (PNG) -->
+        <!-- ЛЕВАЯ ЧАСТЬ: АРТЕФАКТ -->
         <div class="banknote-area">
-            <img id="banknote-img" class="banknote-img" src="png_artifacts/archokey1f.png" alt="archo key">
+            <img id="banknote-img" class="banknote-img" src="png_artifacts_v_2/archokey_fr.png" alt="archokey">
+            
+            <!-- КНОПКИ (нажимаются только на 3-м слайде) -->
+            <div class="artifact-btn btn-ivory" id="btnIvory" ></div>
+            <div class="artifact-btn btn-aquamarine" id="btnAquamarine" ></div>
         </div>
 
-        <!-- ПРАВАЯ ЧАСТЬ: ОПИСАНИЕ (PNG) + КНОПКА -->
+        <!-- ПРАВАЯ ЧАСТЬ: ОПИСАНИЕ -->
         <div class="description-area">
-            <img class="description-img" src="png_artifacts/archokey1info.png" alt="Описание ттх">
-            <a href="https://getgems.io/collection/EQBmCC6haruqIABpK0yygMzF2t4A_8iJc5Dgop44n3wJ-3b5/EQBGDUT-JCf40vCuqJa9hWljW5MrDmOhLSXXMB9G4kpkGzk-" class="getgems-btn" target="_blank">[GetGems]</a>
+            <img class="description-img" src="png_artifacts_v_2/archokey_v_2_1_info.png" alt="Описание ттх">
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div id="artifactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            
+            <!-- Фото (заполняется через JS) -->
+            <div class="modal-left" id="modalImg"></div>
+            
+            <!-- Текст (заполняется через JS) -->
+            <div class="modal-right">
+                <h2 id="modalTitle">Заголовок</h2>
+                <p id="modalText">Текст...</p>
+            </div>
         </div>
     </div>
 
     <script>
-
-        // ЦИКЛИЧЕСКОЕ ПЕРЕКЛЮЧЕНИЕ ИЗОБРАЖЕНИЙ БАНКНОТЫ
+        // --- ПЕРЕКЛЮЧЕНИЕ КАРТИНКИ СКРОЛЛОМ ---
         const img = document.getElementById('banknote-img');
         const images = [
-            'png_artifacts/archokey1f.png',   // лицевая сторона
-            'png_artifacts/archokey1b.png',    // оборотная сторона
-            'png_artifacts/archokey_A.png'          // гифка
+            'png_artifacts_v_2/archokey_fr.png',
+            'png_artifacts_v_2/archokeyA.webp',
+            'png_artifacts_v_2/archokey_bt.png' // Третий слайд (индекс 2)
         ];
         let currentIndex = 0;
+        let isScrolling = false; 
 
-        img.addEventListener('click', () => {
-            currentIndex = (currentIndex + 1) % images.length;
-            img.src = images[currentIndex];
+        // Элементы кнопок
+        const btnIvory = document.getElementById('btnIvory');
+        const btnAquamarine = document.getElementById('btnAquamarine');
+
+        // Функция проверки: показывать кнопки или нет
+        function updateButtonsVisibility() {
+            // Если текущий индекс === 2 (третий слайд), включаем кнопки
+            if (currentIndex === 2) {
+                btnIvory.classList.add('active');
+                btnAquamarine.classList.add('active');
+            } else {
+                btnIvory.classList.remove('active');
+                btnAquamarine.classList.remove('active');
+            }
+        }
+
+        window.addEventListener('wheel', (e) => {
+            if (e.target.closest('.banknote-area')) {
+                if (isScrolling) return;
+
+                if (e.deltaY > 0) {
+                    currentIndex = (currentIndex + 1) % images.length;
+                } else if (e.deltaY < 0) {
+                    currentIndex = (currentIndex - 1 + images.length) % images.length;
+                }
+                
+                img.src = images[currentIndex];
+                updateButtonsVisibility(); // Проверяем, нужно ли показать кнопки
+                
+                isScrolling = true;
+                setTimeout(() => { isScrolling = false; }, 300);
+            }
         });
 
-       // КНОПКА ЗВУКА
-       const soundBtn = document.getElementById('soundControl');
+        // --- ЛОГИКА МОДАЛЬНОГО ОКНА ---
+        const modal = document.getElementById('artifactModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalText = document.getElementById('modalText');
 
-       // ПОЛУЧАЕМ СОСТОЯНИЕ ИЗ ХРАНИЛИЩА (ЕСЛИ ЕСТЬ)
-       let isSoundOn = localStorage.getItem('isSoundOn') !== 'false';
+        // Данные для модалок (можешь менять картинки и текст)
+        const artifactData ={ 
+            ivory: {        
+                title: 'Берилл',
+                text: 'Прозрачная разновидность минерала берилл. Кристаллизуется в ходе долгих геологических процессов. Цвет определяется примесями ионов железа: двухвалентное [Fe²⁺] даёт холодный сине-голубой оттенок [аквамарин], а трехвалентное [Fe³⁺]  золотисто-желтый [гелиодор].',
+                img: 'png_artifacts_v_2/berillv2.png' // ФОН ДЛЯ АКВАМАРИНА
+            },
+            aquamarine: {
+                title: 'Бивень мамонта',
+                text: 'Редкий материал, сохранившийся в вечной мерзлоте. Бивни у мамонта были мощным биомеханическим инструментом выживания в условиях экстремального климата. Сейчас они относятся к исчерпаемому палеонтологическому ресурсу, процесс формирования которого  завершился тысячи лет назад.',
+                img: 'png_artifacts_v_2/tuskv2.png' // ФОН ДЛЯ БИВНЯ
+            }
 
-       // СОЗДАЁМ АУДИО (ОДИН РАЗ)
-       const audio = new Audio('https://precept401.github.io/sounds/atmo.mp3');
-       audio.loop = true;
+        };
 
-       // УСТАНАВЛИВАЕМ ГРОМКОСТЬ (ПО ЖЕЛАНИЮ)
-       audio.volume = 0.1;
+        function openModal(type) {
+            // Проверяем, что мы на 3-м слайде, чтобы клик сработал
+            if (currentIndex !== 2) return;
 
-       // ФУНКЦИЯ ОБНОВЛЕНИЯ ИКОНКИ И СОСТОЯНИЯ
-       function updateSoundButton() {
-       if (isSoundOn) {
-        soundBtn.textContent = '🔊';
-        audio.play().catch(e => console.log('Автовоспроизведение заблокировано:', e));
-       } else {
-        soundBtn.textContent = '🔇';
-        audio.pause();
-       }
-    }
+            const data = artifactData[type];
+            modalTitle.innerText = data.title;
+            modalText.innerText = data.text;
+            modalImg.style.backgroundImage = `url('${data.img}')`;
+            modal.classList.add('active');
+        }
 
-       // ПРОВЕРЯЕМ, НУЖНО ЛИ ВОСПРОИЗВОДИТЬ ПРИ ЗАГРУЗКЕ
-       updateSoundButton();
+        // Вешаем события на кнопки
+        btnIvory.addEventListener('click', () => openModal('ivory'));
+        btnAquamarine.addEventListener('click', () => openModal('aquamarine'));
 
-       // ОБРАБОТЧИК КЛИКА
-       soundBtn.addEventListener('click', () => {
-          isSoundOn = !isSoundOn;
-          localStorage.setItem('isSoundOn', isSoundOn);
-          updateSoundButton();
+        // Закрытие модалки
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // --- ЗВУК ---
+        const soundBtn = document.getElementById('soundControl');
+        const soundIcon = document.getElementById('soundIcon');
+        let isSoundOn = localStorage.getItem('isSoundOn') !== 'false';
+        const audio = new Audio('/precept401/sounds/atmo.mp3');
+        audio.loop = true;
+        audio.volume = 0.1;
+
+        function updateSoundButton() {
+            if (isSoundOn) {
+                soundIcon.src = 'icons/soundon.png';
+                audio.play().catch(e => console.log('Автовоспроизведение заблокировано:', e));
+            } else {
+                soundIcon.src = 'icons/soundoff.png';
+                audio.pause();
+            }
+        }
+        updateSoundButton();
+
+        soundBtn.addEventListener('click', () => {
+            isSoundOn = !isSoundOn;
+            localStorage.setItem('isSoundOn', isSoundOn);
+            updateSoundButton();
         });
     </script>
 

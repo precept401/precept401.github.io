@@ -2,9 +2,15 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
-   <meta name="vieport" content="width=device-width, initial-scale=1.0">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>[HUB] — Precept401</title>
+<link rel="icon" type="image/png" href="icons/fav_icon401.png">
     <style>
+/* --- ТВОЙ ШРИФТ --- */
+        @font-face {
+            font-family: 'MyFont';
+            src: url('icons/preceptfontv2.woff2') format('woff2');
+        }
         * {
             margin: 0;
             padding: 0;
@@ -12,19 +18,44 @@
         }
 
         body {
-            background: linear-gradient(to right, #4c768c, #061113);
-            color: #5ab99b;
+            /* Цвет на случай, если картинка не загрузится */
+            background-color: #061113; 
+            
+            /* ТВОЙ ФОН СО СКАЛОЙ (замени путь на свой, если надо) */
+            background-image: url('icons/rock.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            color: #00ff7f;
             font-family: 'Courier New', monospace;
             min-height: 100vh;
-           display: flex;
-           justify-content: center;
-           align-items: center;
+            cursor: pointer;
+        }
+
+        /* ЗАТЕМНЕНИЕ ФОНА, чтобы текст читался */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(6, 17, 19, 0.85); /* 80% темноты */
+            z-index: -1; 
+        }
+
+        /* --- ОБЩИЙ КЛАСС ДЛЯ ВСЕХ ИКОНОК --- */
+        /* Меняй размер (width/height) здесь, чтобы изменить все иконки сразу */
+        .icon-img {
+            width: 16px;  /* Размер иконки */
+            height: 16px;
+            object-fit: contain; /* Чтобы картинка не искажалась */
+            pointer-events: none; /* Чтобы клик всегда шел по кнопке, а не по картинке */
         }
 
         .container {
             max-width: 1000px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 40px 20px;
             text-align: center;
         }
 
@@ -34,157 +65,30 @@
         }
 
         .title h1 {
-           font-size: 80px;
-            color: #5ab99b;
+            font-size: 28px;
+            color: #00ff7f;
             text-transform: uppercase;
             letter-spacing: 4px;
         }
 
         .title p {
-           font-size: 28px;
+            font-size: 10px;
             opacity: 0.8;
         }
 
-        /* МЕНЮ */
-        .lab-menu {
-            display: flex;
-            justify-content: center;
-            gap: 60px;
-            flex-wrap: wrap;
-            margin: 40px 0;
+/* --- СТИЛЬ ДЛЯ ТВОЕГО ТЕКСТА --- */
+        /* Меняешь здесь размер, цвет, отступы */
+        .my-text {
+            font-family: 'MyFont', monospace; /* Твой шрифт */
+            font-size: 14px;                  /* Размер текста */
+            color: #00ff7f                   /* Цвет текста */
+            text-align: left;                 /* Выравнивание */
+            max-width: 1000px;                 /* Ширина колонки */
+            margin: 0 auto;                   /* Центрирование */
+            line-height: 1.3;                 /* Межстрочный интервал */
+            white-space: pre-wrap;            /* Сохраняет твои переносы строк */
+            letter-spacing: -5px;             /* Уменьшает буквенный интервал */
         }
-
-        /* КАЖДЫЙ ПУНКТ МЕНЮ — КОНТЕЙНЕР ДЛЯ ВЫПАДАЮЩЕГО СПИСКА */
-        
-        .dropdown-content a {
-            color: #5ab99b;
-           font-size: 38px;
-            font-family: 'Courier New', monospace;
-            font-weight: normal;
-            padding: 12px 20px;
-            text-decoration: none;
-            display: block;
-            transition: all 0.2s ease;
-            border-radius: 10px;
-       }
-
-       .dropdown-content a:hover {
-           background-color: #5ab99b;
-           color: #061113;
-       }
-
-        .dropdown {
-            position: relative;
-            display: inline-block;
-        }
-
-        /* КНОПКА МЕНЮ */
-        .lab-button {
-            background-color: #0d1b1e;
-            color: #5ab99b;
-           padding: 18px 20px;
-           font-size: 48px;
-            font-weight: bold;
-            text-decoration: none;
-            border: 1px solid #5ab99b;
-            border-radius: 20px;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            display: inline-block;
-           width: 370px;
-           text-align: center;
-        }
-
-        .lab-button:hover {
-            background-color: #5ab99b;
-            color: #061113;
-        }
-
-        .dropdown-content {
-            position: absolute;
-            background-color: #0d1b1e;
-            min-width: 250px;
-            border: 1px solid #5ab99b;
-            border-radius: 15px;
-            z-index: 1;
-            margin-top: 10px;
-            left: 0;
-            visibility: hidden;
-            opacity: 0;
-            transition: visibility 0s linear 0.3s, opacity 0.3s linear;
-        }
-
-        .dropdown:hover .dropdown-content {
-            visibility: visible;
-            opacity: 1;
-            transition: visibility 0s linear 0s, opacity 0.3s linear;
-        }
-
-        /* АДАПТАЦИЯ ПОД ТЕЛЕФОН */
-max-width: 600px {
-    .lab-menu {
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-    }
-    
-    .lab-button {
-        padding: 12px 24px;
-        font-size: 18px;
-    }
-    
-    .dropdown-content {
-        position: static;
-        margin-top: 5px;
-    }
-    
-    .title h1 {
-        font-size: 32px;
-    }
-    
-    .lab-dot-button {
-        width: 40px;
-        height: 40px;
-        font-size: 20px;
-    }
-}
-
-        @keyframes noise {
-               0% { transform: translate(0, 0); opacity: 0.3; }
-              10% { transform: translate(-1%, -1%); opacity: 0.4; }
-              20% { transform: translate(1%, 1%); opacity: 0.3; }
-              30% { transform: translate(-1%, 1%); opacity: 0.5; }
-              40% { transform: translate(1%, -1%); opacity: 0.3; }
-              50% { transform: translate(0, 0); opacity: 0.4; }
-              60% { transform: translate(-1%, -1%); opacity: 0.3; }
-              70% { transform: translate(1%, 1%); opacity: 0.5; }
-              80% { transform: translate(-1%, 1%); opacity: 0.3; }
-              90% { transform: translate(1%, -1%); opacity: 0.4; }
-             100% { transform: translate(0, 0); opacity: 0.3; }
-        }
-
-        body::after {
-                content: "";
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                pointer-events: none;
-                z-index: 9998;
-                background: repeating-linear-gradient(0deg, rgba(0,255,0,0.05) 0px, rgba(0,255,0,0.05) 2px, transparent 4px, transparent 10px);
-                animation: noise 1.8s infinite;
-       }
-
-       @keyframes glitch {
-                0% { transform: translate(0); }
-               95% { transform: translate(0); }
-               96% { transform: translate(-2px, 2px); }
-               97% { transform: translate(2px, -2px); }
-               98% { transform: translate(0, 0); }
-               99% { transform: translate(0, 0); }
-              100% { transform: translate(0); }
-      }
 
       body {
                overflow-x: hidden;
@@ -193,30 +97,30 @@ max-width: 600px {
         /* КРУЖОК С ТОЧКАМИ */
         .lab-dot-nav {
             position: fixed;
-           top: 15px;
+            top: 20px;
             left: 20px;
             z-index: 100;
         }
 
         .lab-dot-button {
-           width: 70px;
-           height: 70px;
-            background-color: #0d1b1e;
-            border: 2px solid #5ab99b;
+            width: 30px;
+            height: 30px;
+            background-color: #0d0d0d;
+            border: 2px solid #00ff7f;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
+            font-size: 14px;
             font-weight: bold;
-            color: #5ab99b;
+            color: #00ff7f;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .lab-dot-button:hover {
-            background-color: #5ab99b;
-            color: #061113;
+            background-color: #00ff7f;
+            color: #0d0d0d;
         }
 
         .lab-dot-menu {
@@ -226,21 +130,17 @@ max-width: 600px {
 
         .lab-menu-items {
             position: absolute;
-            top: 0;
-           left: 100px;
-            background-color: rgba(13, 27, 30, 0.95);
-            border: 1px solid #5ab99b;
-            border-radius: 30px;
-           padding: 8px 40px;
-
+            top: 100%;
+            left: 0;
+            background-color: #0d0d0d;
+            border: 1px solid #00ff7f;
+            border-radius: 10px;
+            padding: 8px 20px;
+            white-space: nowrap;
             backdrop-filter: blur(5px);
             transition: visibility 0s linear 0.5s, opacity 0.3s linear;
             opacity: 0;
             visibility: hidden;
-           display: flex;
-           flex-direction: column;
-           gap: 12px;
-           min-width: 350px;
         }
 
         .lab-dot-menu:hover .lab-menu-items {
@@ -250,45 +150,44 @@ max-width: 600px {
         }
 
         .lab-menu-items a {
-            color: #5ab99b;
+            color: #00ff7f;
             text-decoration: none;
-           font-size: 48px;
+            font-size: 14px;
             font-weight: bold;
             text-transform: uppercase;
             padding: 6px 12px;
-            display: inline-block;
+            display: block;
             transition: all 0.2s ease;
             border-radius: 20px;
-           white-space: nowrap;
         }
 
         .lab-menu-items a:hover {
-            background-color: #5ab99b;
-            color: #000000;
+            background-color: #00ff7f;
+            color: #0d0d0d;
         }
 
         /* КНОПКА ЗВУКА (ВЕРХНИЙ ПРАВЫЙ УГОЛ) */
         .sound-btn {
             position: fixed;
-           top: 15px;
+            top: 20px;
             right: 20px;
-           width: 70px;
-           height: 70px;
-            background-color: #0d1b1e;
-            border: 2px solid #5ab99b;
+            width: 30px;
+            height: 30px;
+            background-color: #0d0d0d;
+            border: 2px solid #00ff7f;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px;
+            font-size: 24px;
             cursor: pointer;
             z-index: 1000;
             transition: all 0.2s ease;
         }
 
         .sound-btn:hover {
-            background-color: #5ab99b;
-            color: #061113;
+            background-color: #0d0d0d;
+            color: #00ff7f;
         }
         
     </style>
@@ -302,77 +201,64 @@ max-width: 600px {
         <p>center · synthesis · dialogue</p>
     </div>
 
-    <!-- КНОПКА ЗВУКА (СПРАВА) -->
-    <div id="soundControl" class="sound-btn">🔊</div>
-    <a href="index.html" class="sound-btn" style="top: 110px;">📱</a>
+<!-- ВОТ ЗДЕСЬ ТВОЙ ТЕКСТ. ПРОСТО ВСТАВЛЯЙ ЕГО МЕЖДУ ТЕГАМИ -->
+    <div class="my-text">
+precept401@bk.ru
+    </div>
+
+    <!-- Кнопка звука (картинка будет меняться скриптом) -->
+    <div id="soundControl" class="sound-btn">
+        <img src="icons/soundon.png" id="soundIcon" class="icon-img" alt="Звук">
+    </div>
+
+    <!-- Кнопка мобильной версии -->
+    <a href="index.html" class="sound-btn" style="top: 60px;">
+        <img src="icons/dekstop.png" class="icon-img" alt="Полная версия">
+    </a>
 
     <!-- КРУЖОК С ТОЧКАМИ И ВЫПАДАЮЩИМ МЕНЮ -->
     <div class="lab-dot-nav">
         <div class="lab-dot-menu">
             <div class="lab-dot-button">•••</div>
             <div class="lab-menu-items">
-                <a href="https://precept401.github.io/index_m.html">[HOME]</a>
-                <a href="https://precept401.github.io/lab_menu/index_m.html">[LAB]</a>
-                <a href="https://precept401.github.io/liquid_emptiness_menu/index_m.html">[LIQUID EMPTINESS]</a>
-                <a href="https://precept401.github.io/depository_menu/index_m.html">[DEPOSITORY]</a>
+                <a href="/precept401/v_2/index_m.html">[NODE]</a>
+                <a href="/precept401/v_2/precept/index_m.html">[PRECEPT]</a>
+                <a href="/precept401/v_2/liquid_emptiness_menu/index_m.html">[LIQUID EMPTINESS]</a>
+                <a href="/precept401/v_2/depository_menu/index_m.html">[DEPOSITORY]</a>
+                <a href="/precept401/v_2/hub/index_m.html">[HUB]</a>
             </div>
         </div>
     </div>
 
-    <!-- МЕНЮ С ВЫПАДАЮЩИМИ СПИСКАМИ -->
-    <div class="lab-menu">
-        <!-- Кнопка 1 -->
-        <div class="dropdown">
-            <div class="lab-button">[MAIL]</div>
-            <div class="dropdown-content">
-                <a>precept401@bk.ru</a>
-            </div>
-        </div>
 
-        <!-- Кнопка 2 -->
-        <div class="dropdown">
-            <div class="lab-button">[TELEGRAM]</div>
-            <div class="dropdown-content">
-                <a href="https://t.me/precept401Hub">precept401[Hub]</a>
-            </div>
-        </div>
 
     </div>
 </div>
 
         <script>
-       // КНОПКА ЗВУКА
-       const soundBtn = document.getElementById('soundControl');
+        // --- ЗВУК (ЗАМЕНА ТЕКСТА НА КАРТИНКИ) ---
+        const soundBtn = document.getElementById('soundControl');
+        const soundIcon = document.getElementById('soundIcon'); // Наша картинка
+        let isSoundOn = localStorage.getItem('isSoundOn') !== 'false';
+        const audio = new Audio('/precept401/sounds/atmo.mp3');
+        audio.loop = true;
+        audio.volume = 0.1;
 
-       // ПОЛУЧАЕМ СОСТОЯНИЕ ИЗ ХРАНИЛИЩА (ЕСЛИ ЕСТЬ)
-       let isSoundOn = localStorage.getItem('isSoundOn') !== 'false';
+        function updateSoundButton() {
+            if (isSoundOn) {
+                soundIcon.src = 'icons/soundon.png'; // Меняем картинку на "вкл"
+                audio.play().catch(e => console.log('Автовоспроизведение заблокировано:', e));
+            } else {
+                soundIcon.src = 'icons/soundoff.png'; // Меняем картинку на "выкл"
+                audio.pause();
+            }
+        }
+        updateSoundButton();
 
-       // СОЗДАЁМ АУДИО (ОДИН РАЗ)
-       const audio = new Audio('https://precept401.github.io/sounds/atmo.mp3');
-       audio.loop = true;
-
-       // УСТАНАВЛИВАЕМ ГРОМКОСТЬ (ПО ЖЕЛАНИЮ)
-       audio.volume = 0.1;
-
-       // ФУНКЦИЯ ОБНОВЛЕНИЯ ИКОНКИ И СОСТОЯНИЯ
-       function updateSoundButton() {
-       if (isSoundOn) {
-        soundBtn.textContent = '🔊';
-        audio.play().catch(e => console.log('Автовоспроизведение заблокировано:', e));
-       } else {
-        soundBtn.textContent = '🔇';
-        audio.pause();
-       }
-    }
-
-       // ПРОВЕРЯЕМ, НУЖНО ЛИ ВОСПРОИЗВОДИТЬ ПРИ ЗАГРУЗКЕ
-       updateSoundButton();
-
-       // ОБРАБОТЧИК КЛИКА
-       soundBtn.addEventListener('click', () => {
-          isSoundOn = !isSoundOn;
-          localStorage.setItem('isSoundOn', isSoundOn);
-          updateSoundButton();
+        soundBtn.addEventListener('click', () => {
+            isSoundOn = !isSoundOn;
+            localStorage.setItem('isSoundOn', isSoundOn);
+            updateSoundButton();
         });
     </script>
 
