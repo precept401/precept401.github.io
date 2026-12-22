@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BANKNOTE OF LIQUID EMPTINESS 250126101</title>
     <link rel="icon" type="image/png" href="icons/fav_icon401.png">
     <style>
@@ -10,7 +10,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent; /* Убираем синюю подсветку при тапе */
+            -webkit-tap-highlight-color: transparent; /* убираем синюю подсветку при тапе */
         }
 
         body {
@@ -35,8 +35,8 @@
         }
 
         .icon-img {
-            width: 28px;
-            height: 28px;
+            width: 16px;
+            height: 16px;
             object-fit: contain;
             pointer-events: none;
         }
@@ -47,12 +47,12 @@
             align-items: center;
             justify-content: center;
             gap: 60px;
-            padding: 60px;
+            padding: 20px;
         }
 
         .banknote-area {
             flex: 1;
-            max-width: 450px;
+            max-width: 650px;
             text-align: center;
             position: relative;
             cursor: ns-resize;
@@ -64,91 +64,90 @@
             border-radius: 20px;
             box-shadow: 0 0 20px rgba(90, 185, 155, 0.2);
             border: 2px solid #00ff7f;
-            user-select: none;
-            -webkit-user-drag: none;
+            user-select: none;          /* чтобы не выделялось при свайпе */
+            -webkit-user-drag: none;    /* чтобы не перетаскивалось */
         }
 
-        .zoom-lens-btn {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            width: 45px;
-            height: 45px;
-            background-color: rgba(13, 13, 13, 0.7);
-            border: 2px solid #00ff7f;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 10; 
-            transition: all 0.2s ease;
-            backdrop-filter: blur(3px);
+        .dot-nav { 
+            position: fixed; 
+            top: 20px; 
+            left: 20px; 
+            z-index: 100; 
         }
 
-        .zoom-lens-btn:hover {
-            background-color: #00ff7f;
-            transform: scale(1.1);
+        .dot-button { 
+            width: 30px; 
+            height: 30px; 
+            background-color: #0d0d0d; 
+            border: 2px solid #00ff7f; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 14px; 
+            font-weight: bold; 
+            color: #00ff7f; 
+            cursor: pointer; 
+            transition: all 0.2s ease; 
         }
-
-        .description-area {
-            flex: 1;
-            max-width: 400px;
-            text-align: center;
-        }
-
-        .description-img {
-            width: 100%;
-            height: auto;
-            margin-bottom: 30px;
-        }
-
-        .dot-nav { position: fixed; top: 20px; left: 20px; z-index: 100; }
-        .dot-button { width: 50px; height: 50px; background-color: #0d0d0d; border: 2px solid #00ff7f; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: #00ff7f; cursor: pointer; transition: all 0.2s ease; }
         .dot-button:hover { background-color: #00ff7f; color: #0d0d0d; }
         .dot-menu { position: relative; display: inline-block; }
-        .menu-items { position: absolute; top: 0; left: 60px; background-color: #0d0d0d; border: 1px solid #00ff7f; border-radius: 30px; padding: 8px 20px; white-space: nowrap; backdrop-filter: blur(5px); visibility: hidden; opacity: 0; transition: visibility 0s linear 0.5s, opacity 0.3s linear; }
+        .menu-items { 
+            position: absolute; 
+            top: 100%; 
+            left: 0; 
+            background-color: #0d0d0d; 
+            border: 1px solid #00ff7f; 
+            border-radius: 10px; 
+            padding: 8px 20px; 
+            white-space: nowrap; 
+            backdrop-filter: blur(5px); 
+            visibility: hidden; opacity: 0; transition: visibility 0s linear 0.5s, opacity 0.3s linear; 
+        }
+
         .dot-menu:hover .menu-items { visibility: visible; opacity: 1; transition: visibility 0s linear 0s, opacity 0.3s linear; }
-        .menu-items a { color: #00ff7f; text-decoration: none; font-size: 14px; font-weight: bold; text-transform: uppercase; padding: 6px 12px; display: inline-block; transition: all 0.2s ease;border-radius: 20px; }
+
+        .menu-items a { 
+            color: #00ff7f; 
+            text-decoration: none; 
+            font-size: 14px; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            padding: 6px 12px; 
+            display: block; 
+            transition: all 0.2s ease; 
+            border-radius: 20px; 
+        }
+
         .menu-items a:hover { background-color: #00ff7f; color: #0d0d0d; }
 
-        .sound-btn {position: fixed; top: 20px; right: 20px; width: 50px; height: 50px; background-color: #0d0d0d; border: 2px solid #00ff7f; border-radius: 50%; display: flex; align-items: center;justify-content: center; cursor: pointer; z-index: 1000; transition: all 0.2s ease; }
+        .sound-btn {
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            width: 30px; 
+            height: 30px; 
+            background-color: #0d0d0d; 
+            border: 2px solid #00ff7f;
+border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 24px; 
+            cursor: pointer; 
+            z-index: 1000; 
+            transition: all 0.2s ease; 
+        }
+
         .sound-btn:hover { background-color: #00ff7f; }
 
         /* --- АДАПТИВ ДЛЯ МОБИЛОК --- */
         max-width: 768px {
             .container {
-                flex-direction: column;
-                gap: 20px;
-                padding: 20px 10px;
+                padding: 10px;
             }
-            .banknote-area,
-            .description-area {
-                max-width: 90%;
-            }
-            .description-area {
-                margin-bottom: 20px;
-            }
-            .dot-button,
-            .sound-btn {
-                width: 40px;
-                height: 40px;
-            }
-            .dot-button {
-                font-size: 20px;
-            }
-            .icon-img {
-                width: 22px;
-                height: 22px;
-            }
-            .menu-items {
-                left: 0;
-                top: 50px;
-                padding: 6px 15px;
-            }
-            /* Скрываем кнопку лупы на мобилке, лайтбокс не нужен */
-            .zoom-lens-btn {
-                display: none;
+            .banknote-area {
+                max-width: 100%;
             }
         }
     </style>
@@ -159,11 +158,11 @@
         <div class="dot-menu">
             <div class="dot-button">•••</div>
             <div class="menu-items">
-                <a href="https://precept401.ru/index.html">[NODE]</a>
-                <a href="https://precept401.ru/precept/index.html">[PRECEPT]</a>
-                <a href="https://precept401.ru/liquid_emptiness_menu/index.html">[LIQUID EMPTINESS]</a>
-                <a href="https://precept401.ru/depository_menu/index.html">[DEPOSITORY]</a>
-                <a href="https://precept401.ru/hub/index.html">[HUB]</a>
+                <a href="https://precept401.ru/index_m.html">[NODE]</a>
+                <a href="https://precept401.ru/precept/index_m.html">[PRECEPT]</a>
+                <a href="https://precept401.ru/liquid_emptiness_menu/index_m.html">[LIQUID EMPTINESS]</a>
+                <a href="https://precept401.ru/depository_menu/index_m.html">[DEPOSITORY]</a>
+                <a href="https://precept401.ru/hub/index_m.html">[HUB]</a>
             </div>
         </div>
     </div>
@@ -172,30 +171,23 @@
         <img src="icons/soundon.png" id="soundIcon" class="icon-img" alt="Звук">
     </div>
     
-    <a href="b1-1_m2.html" class="sound-btn" style="top: 80px;">
-        <img src="icons/mobail.png" class="icon-img" alt="Мобильная версия">
+    <a href="b1-1.html" class="sound-btn" style="top: 60px;">
+        <img src="icons/dekstop.png" class="icon-img" alt="Мобильная версия">
     </a>
 
     <div class="container">
-        <div class="banknote-area">
-            <img id="banknote-img" class="banknote-img" src="png_gallery_banknotes/b1-1f0.png" alt="Банкнота 1">
-            
-            <!-- Кнопка лупы скрывается на мобилке через CSS -->
-            <div class="zoom-lens-btn" id="zoomBtn">
-                <img src="icons/lens.png" class="icon-img" alt="Увеличить">
-            </div>
-        </div>
 
-        <div class="description-area">
-            <img class="description-img" src="png_gallery_banknotes/b1-1inf_v2.png" alt="Описание банкноты 1">
+        <div class="banknote-area">
+            <img id="banknote-img" class="banknote-img" src="png_gallery_banknotes/b1-1f0m.png" alt="Банкнота 1">
         </div>
     </div>
 
     <script>
         const img = document.getElementById('banknote-img');
         const images = [
-            'png_gallery_banknotes/b1-1f0.png',
-            'png_gallery_banknotes/b1-1b0.png',
+            'png_gallery_banknotes/b1-1f0m.png',
+            'png_gallery_banknotes/b1-1b0m.png',
+            'png_gallery_banknotes/b1-1infov2.png',
             'png_gallery_banknotes/b1-1.webp'
         ];
         let currentIndex = 0;
@@ -213,7 +205,7 @@
                 }
                 
                 img.src = images[currentIndex];
-                
+
                 isScrolling = true;
                 setTimeout(() => { isScrolling = false; }, 300);
             }
@@ -251,8 +243,7 @@
         audio.volume = 0.1;
 
         function updateSoundButton() {
-            if (isSoundOn) {
-                soundIcon.src = 'icons/soundon.png';
+            if (isSoundOn) {soundIcon.src = 'icons/soundon.png';
                 audio.play().catch(e => console.log('Автовоспроизведение заблокировано:', e));
             } else {
                 soundIcon.src = 'icons/soundoff.png';
